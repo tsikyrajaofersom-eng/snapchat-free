@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snapchat+ FAQ</title>
+  <style>
+    /* ---- ZONE POUR COLLER LES LIENS DES LOGOS / IMAGES ---- */
+    :root {
+      --logo-principal-jaune: url('https://static.snapchat.com/images/snapchatdotcom/plus-images/snapPlusLogo.webp');
+      --image-mockup-telephone: url('https://fossbytes.com/wp-content/uploads/2024/05/Snapchat-Plus-314x700.jpeg');
+    }
+
+    /* ---- GENERAL STYLES ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ---- NAVIGATION BAR ---- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-snap {
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      background-image: var(--logo-principal-jaune);
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .search-bar {
+      background-color: #222222;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      color: white;
+      width: 250px;
+      font-size: 0.9rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: #aaaaaa;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: #ffffff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-ads {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-download {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 10px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-download:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-login {
+      background-color: #FFFC00;
+      color: #000000;
+      padding: 10px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-login:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 0 10% 0 5%;
+      background: linear-gradient(180deg, #000000 0%, #111111 100%);
+      margin-top: 60px;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #aaaaaa;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .hero-content .info-premium {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      border-left: 3px solid #FFFC00;
+      padding-left: 15px;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    .info-premium a {
+      color: #FFFC00;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .btn-secondary {
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    /* ---- MOCKUP APP PREVIEW ---- */
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mockup-container {
+      width: 320px;
+      height: 600px;
+      background-color: #1a1a1a;
+      border: 8px solid #333333;
+      border-radius: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+
+    .mockup-image {
+      width: 100%;
+      height: 100%;
+      content: var(--image-mockup-telephone);
+      object-fit: cover;
+    }
+
+    /* ---- FAQ SECTION (Anciennement Login) ---- */
+    .faq-section {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #000000;
+      padding-top: 60px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .faq-box {
+      background-color: #111111;
+      border: 1px solid #222222;
+      width: 100%;
+      max-width: 400px;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    }
+
+    .faq-box h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      color: #aaaaaa;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input, .input-group textarea {
+      width: 100%;
+      background-color: #222222;
+      border: 2px solid transparent;
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+      border-color: #FFFC00;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: #FFFC00;
+      color: #000000;
+      border: none;
+      padding: 14px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: scale(1.02);
+    }
+
+    /* ---- FEATURES SECTION ---- */
+    .features-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #050505; 
+      padding: 100px 20px 40px 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .features-header .gold-logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 10px auto;
+      background-image: var(--logo-principal-jaune);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .features-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .features-header p {
+      color: #888888;
+      font-size: 1.1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .feature-card {
+      background-color: #121212;
+      border: 2px solid #FFFC00; 
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      box-shadow: 0 0 10px rgba(255, 252, 0, 0.15);
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(255, 252, 0, 0.4);
+    }
+
+    .icon-box {
+      font-size: 2rem;
+      background-color: #1a1a1a;
+      padding: 10px;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .text-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .text-box p {
+      color: #aaaaaa;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-snap" onclick="showPage('hero')"></div>
+      <input type="text" class="search-bar" placeholder="Search">
+    </div>
+    
+    <ul class="nav-menu">
+      <li><a href="#" onclick="showPage('faq')">Stories</a></li>
+      <li><a href="#" onclick="showPage('faq')">Spotlight</a></li>
+      <li><a href="#" onclick="showPage('faq')">Chat</a></li>
+      <li><a href="#" onclick="showPage('faq')">Lenses</a></li>
+      <li><a href="#" onclick="showPage('features')">Snapchat+</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#" class="btn-ads">Ads</a>
+      <a href="#" class="btn-download">Download</a>
+      <a class="btn-login" onclick="showPage('faq')">FAQ</a>
+    </div>
+  </nav>
+
+  <main class="hero-section" id="hero-page">
+    <div class="hero-content">
+      <h1>Snapchat+<br>Free trial</h1>
+      <p>Share the moment with your friends and family, wherever you are. Chat, send Snaps, and discover incredible Stories every single day.</p>
+      
+      <p class="info-premium">
+        Please go to the <a onclick="showPage('faq')">FAQ section</a> to submit your questions. Snapchat+ premium provides access to over 40 exclusive and experimental features, including advanced customization options (themes, custom icons, notification sounds), enhanced social interactions (such as pinning your #1 Best Friend), and detailed view statistics for your Stories.
+      </p>
+      
+      <div class="hero-buttons">
+        <a href="https://static.snapchat.com/images/snapchatdotcom/plus-images/rectangle_3559_1x.webp" class="btn-primary">Download for Mobile</a>
+        <a href="https://help.snapchat.com/hc/en-us/articles/7121577610900-What-is-Snapchat" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="mockup-container">
+        <img class="mockup-image" alt="Snapchat Plus Preview">
+      </div>
+    </div>
+  </main>
+
+  <section class="faq-section" id="faq-page">
+    <div class="faq-box">
+      <h2>FAQ</h2>
+      <form onsubmit="event.preventDefault(); envoyerQuestion();">
+        <div class="input-group">
+          <label for="user-name">Nom</label>
+          <input type="text" id="user-name" placeholder="Votre nom (optionnel)">
+        </div>
+        <div class="input-group">
+          <label for="user-question">Question</label>
+          <textarea id="user-question" required placeholder="Écrivez votre question ici..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="features-section" id="features-page">
+    <div class="features-header">
+      <div class="gold-logo"></div>
+      <h2>Snapchat+</h2>
+      <p>Exclusive, experimental and pre-release features</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">        
+        <div class="icon-box"><img src="https://static.snapchat.com/images/snapchatdotcom/plus-images/rectangle_3559_1x.webp" alt="BFF Icon"></div>
+        <div class="text-box">
+          <h3>App Icon</h3>
+          <p>Pick your own custom app icon from our ever growing library.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box"><img src="https://static.snapchat.com/images/snapchatdotcom/plus-images/rectangle_3559_1x.webp" alt="BFF Icon"></div>
+        <div class="text-box">
+          <h3>Snapchat+ Badge</h3>
+          <p>Get a Snapchat+ badge that appears next to your name on your profile.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box"><img src="https://static.snapchat.com/images/snapchatdotcom/plus-images/rectangle_3559_1x.webp" alt="BFF Icon"></div>
+        <div class="text-box">
+          <h3>#1 Best Friend</h3>
+          <p>Pin one friend as your #1 BFF.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box">
+          <div style="width: 44px; height: 44px; background-color: #e4c455; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div style="width: 22px; height: 18px; background-color: #2b271d; border-radius: 10px 10px 3px 3px; position: relative; top: -2px;"></div>
+            <div style="width: 28px; height: 5px; background-color: #2b271d; border-radius: 3px; position: absolute; bottom: 14px;"></div>
+            <div style="width: 10px; height: 6px; background-color: #2b271d; border-radius: 0 0 5px 5px; position: absolute; bottom: 9px;"></div>
+          </div>
+        </div>        
+        <div class="text-box">
+          <h3>Customize your App</h3>
+          <p>Use Chat wallpapers, Bitmoji backgrounds, custom notification sounds and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showPage(pageName) {
+      const heroPage = document.getElementById('hero-page');
+      const faqPage = document.getElementById('faq-page');
+      const featuresPage = document.getElementById('features-page');
+
+      heroPage.style.display = 'none';
+      heroPage.style.opacity = '0';
+      faqPage.style.display = 'none';
+      faqPage.style.opacity = '0';
+      featuresPage.style.display = 'none';
+      featuresPage.style.opacity = '0';
+
+      if (pageName === 'faq') {
+        faqPage.style.display = 'flex';
+        setTimeout(() => { faqPage.style.opacity = '1'; }, 50);
+      } else if (pageName === 'features') {
+        featuresPage.style.display = 'flex';
+        setTimeout(() => { featuresPage.style.opacity = '1'; }, 50);
+      } else {
+        heroPage.style.display = 'flex';
+        setTimeout(() => { heroPage.style.opacity = '1'; }, 50);
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // TODO: Remplace cette config par celle de ta console Firebase
+    const firebaseConfig = {
+      apiKey: "TON_API_KEY",
+      authDomain: "TON_AUTH_DOMAIN",
+      projectId: "TON_PROJECT_ID",
+      storageBucket: "TON_STORAGE_BUCKET",
+      messagingSenderId: "TON_MESSAGING_SENDER_ID",
+      appId: "TON_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.envoyerQuestion = async function() {
+      const name = document.getElementById('user-name').value || "Anonyme";
+      const question = document.getElementById('user-question').value;
+
+      if (!question.trim()) {
+          alert("Tu ne peux pas envoyer une question vide !");
+          return;
+      }
+
+      try {
+          await addDoc(collection(db, "questions"), {
+              nom: name,
+              texte: question,
+              statut: "non_repondu",
+              date: serverTimestamp()
+          });
+          alert("Question envoyée avec succès !");
+          document.getElementById('user-question').value = "";
+          document.getElementById('user-name').value = "";
+      } catch (e) {
+          console.error("Erreur d'envoi : ", e);
+      }
+    }
+  </script>
+
+</body>
+</html>

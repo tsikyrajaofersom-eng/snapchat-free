@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snapchat+ - Panneau Admin</title>
+  <style>
+    /* ---- STYLE GENERAL ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #111111 0%, #000000 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* ---- ZONE DE CONNEXION ---- */
+    .login-container {
+      background: rgba(18, 18, 18, 0.75);
+      border: 1px solid rgba(255, 252, 0, 0.2);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 252, 0, 0.05);
+      transition: all 0.4s ease;
+    }
+
+    .login-container h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #aaaaaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-container p {
+      color: #888888;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: #1f1f1f;
+      border: 2px solid transparent;
+      padding: 14px 20px;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      outline: none;
+      text-align: center;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #FFFC00;
+      box-shadow: 0 0 15px rgba(255, 252, 0, 0.15);
+    }
+
+    .btn-admin {
+      width: 100%;
+      background-color: #FFFC00;
+      color: #000000;
+      border: none;
+      padding: 14px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-admin:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 252, 0, 0.4);
+    }
+
+    /* ---- PANNEAU DE GESTION PRINCIPAL ---- */
+    .admin-panel {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      padding: 40px 20px;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .panel-header {
+      text-align: center;
+      margin-bottom: 40px;
+      width: 100%;
+    }
+
+    .panel-header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .panel-header h1 span {
+      color: #FFFC00;
+    }
+
+    .panel-header p {
+      color: #aaaaaa;
+      margin-top: 5px;
+    }
+
+    /* ---- CARTES DES QUESTIONS ---- */
+    .questions-container {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: #111111;
+      border: 1px solid #222222;
+      border-radius: 18px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222222;
+      padding-bottom: 12px;
+    }
+
+    .user-badge {
+      background-color: rgba(255, 252, 0, 0.1);
+      color: #FFFC00;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .date-text {
+      color: #666666;
+      font-size: 0.85rem;
+    }
+
+    .question-body {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #e0e0e0;
+    }
+
+    .response-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .response-input {
+      flex: 1;
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .response-input:focus {
+      border-color: #FFFC00;
+    }
+
+    .btn-reply {
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+      padding: 0 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reply:hover {
+      background-color: #FFFC00;
+      transform: translateY(-1px);
+    }
+
+    .no-questions {
+      text-align: center;
+      padding: 60px;
+      color: #555555;
+      font-size: 1.2rem;
+      border: 2px dashed #222222;
+      border-radius: 20px;
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN DE VERIFICATION DU CODE -->
+  <div class="login-container" id="login-box">
+    <h2>Espace Admin</h2>
+    <p>Entrez votre code secret pour accéder aux questions</p>
+    <input type="password" id="admin-pass" class="input-field" placeholder="Code d'accès">
+    <button class="btn-admin" onclick="verifierCode()">Se connecter</button>
+  </div>
+
+  <!-- PANNEAU D'ADMINISTRATION DES MESSAGES -->
+  <main class="admin-panel" id="panel-box">
+    <div class="panel-header">
+      <h1>Snapchat+ <span>Boîte de Réception</span></h1>
+      <p>Répondez en direct aux questions posées sur la FAQ de votre site</p>
+    </div>
+
+    <div id="questions-list" class="questions-container">
+      <!-- Les questions Firestore apparaîtront dynamiquement ici -->
+      <div class="no-questions">Chargement des messages en attente...</div>
+    </div>
+  </main>
+
+  <!-- SCRIPTS DE SÉCURITÉ ET DE CONNEXION FIRESTORE -->
+  <script>
+    // Vérification locale du code secret requis par l'utilisateur
+    function verifierCode() {
+      const input = document.getElementById('admin-pass').value;
+      if (input === 'Tsiky2010') {
+        document.getElementById('login-box').style.display = 'none';
+        document.getElementById('panel-box').style.display = 'flex';
+        initFirebasePanel(); // Lance la synchronisation en temps réel
+      } else {
+        alert('Code secret incorrect !');
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // MÊME CONFIGURATION QUE SUR TON SITE PRINCIPAL INDEX.HTML
+    const firebaseConfig = {
+      apiKey: "TON_API_KEY",
+      authDomain: "TON_AUTH_DOMAIN",
+      projectId: "TON_PROJECT_ID",
+      storageBucket: "TON_STORAGE_BUCKET",
+      messagingSenderId: "TON_MESSAGING_SENDER_ID",
+      appId: "TON_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Fonction de synchronisation en temps réel appelée après la saisie du bon code
+    window.initFirebasePanel = function() {
+      const q = query(collection(db, "questions"), where("statut", "==", "non_repondu"));
+      
+      onSnapshot(q, (querySnapshot) => {
+        const container = document.getElementById('questions-list');
+        container.innerHTML = "";
+
+        if (querySnapshot.empty) {
+          container.innerHTML = '<div class="no-questions">Aucune question en attente pour le moment. ✨</div>';
+          return;
+        }
+
+        querySnapshot.forEach((documentSnap) => {
+          const data = documentSnap.data();
+          const id = documentSnap.id;
+          
+          // Formater la date proprement
+          let dateAffichage = "Récemment";
+          if (data.date) {
+            const d = data.date.toDate();
+            dateAffichage = d.toLocaleDateString('fr-FR') + " à " + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'});
+          }
+
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.innerHTML = `
+            <div class="card-meta">
+              <span class="user-badge">De : ${data.nom}</span>
+              <span class="date-text">${dateAffichage}</span>
+            </div>
+            <div class="question-body">
+              ${data.texte}
+            </div>
+            <div class="response-group">
+              <input type="text" id="input-${id}" class="response-input" placeholder="Écrire votre réponse...">
+              <button class="btn-reply" onclick="repondreQuestion('${id}')">Envoyer</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+    };
+
+    // Met à jour le document Firestore pour marquer la question comme "répondue"
+    window.repondreQuestion = async function(id) {
+      const reponseTexte = document.getElementById(`input-${id}`).value;
+      if (!reponseTexte.trim()) {
+        alert("Veuillez saisir un message avant d'envoyer !");
+        return;
+      }
+
+      try {
+        const docRef = doc(db, "questions", id);
+        await updateDoc(docRef, {
+          reponse: reponseTexte,
+          statut: "repondu"
+        });
+        alert("Réponse enregistrée avec succès !");
+      } catch (error) {
+        console.error("Erreur lors de l'envoi : ", error);
+      }
+    };
+  </script>
+
+</body>
+</html>
